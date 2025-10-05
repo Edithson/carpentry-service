@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nos Collections - Moungo Bois Meuble</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .card-hover {
+            transition: all 0.4s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+        }
+
+        .filter-btn.active {
+            background: linear-gradient(135deg, #dc2626, #991b1b);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: #dc2626;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 12px;
+            z-index: 10;
+            box-shadow: 0 4px 15px rgba(220, 38, 38, 0.4);
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 50%, #fcd34d 100%);
+        }
+
+        .product-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 60%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .card-hover:hover .product-overlay {
+            opacity: 1;
+        }
+
+        .quick-view-btn {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .card-hover:hover .quick-view-btn {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        .price-tag {
+            background: linear-gradient(135deg, #dc2626, #991b1b);
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+    </style>
+</head>
+<body class="bg-amber-50">
+    <!-- Header -->
+    <header class="bg-white/95 backdrop-blur-md shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-3">
+                    <div class="w-14 h-14 bg-gradient-to-br from-red-600 to-red-700 rounded-xl flex items-center justify-center shadow-lg">
+                        <i class="fas fa-tree text-white text-2xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold text-amber-900">Moungo Bois</h1>
+                        <p class="text-xs text-amber-700 font-semibold">Meuble d'Excellence</p>
+                    </div>
+                </div>
+
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="text-amber-900 hover:text-red-600 font-semibold transition">Accueil</a>
+                    <a href="collections.html" class="text-red-600 font-semibold">Collections</a>
+                    <a href="#" class="text-amber-900 hover:text-red-600 font-semibold transition">Nouveautés</a>
+                    <a href="#" class="text-amber-900 hover:text-red-600 font-semibold transition">Galerie</a>
+                    <a href="#" class="text-amber-900 hover:text-red-600 font-semibold transition">Avis</a>
+                    <button class="bg-red-600 text-white px-6 py-2 rounded-full font-semibold hover:bg-red-700 transition shadow-lg">
+                        <i class="fas fa-phone mr-2"></i>Contact
+                    </button>
+                </nav>
+
+                <button id="menuBtn" class="md:hidden text-amber-900 text-2xl">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="hidden md:hidden mt-4 pb-4 space-y-3 border-t pt-4">
+                <a href="index.html" class="block text-amber-900 hover:text-red-600 font-semibold">Accueil</a>
+                <a href="collections.html" class="block text-red-600 font-semibold">Collections</a>
+                <a href="#" class="block text-amber-900 hover:text-red-600 font-semibold">Nouveautés</a>
+                <a href="#" class="block text-amber-900 hover:text-red-600 font-semibold">Galerie</a>
+                <a href="#" class="block text-amber-900 hover:text-red-600 font-semibold">Avis</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <section class="bg-white border-b">
+        <div class="container mx-auto px-4 py-4">
+            <div class="breadcrumb text-amber-700">
+                <a href="index.html" class="hover:text-red-600 transition"><i class="fas fa-home"></i></a>
+                <i class="fas fa-chevron-right text-xs"></i>
+                <span class="text-amber-900 font-semibold">Collections</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hero Section -->
+    <section class="relative bg-gradient-to-br from-amber-100 via-white to-red-50 py-16">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-5xl md:text-7xl font-black text-amber-900 mb-6">
+                Nos <span class="bg-gradient-to-r from-red-600 to-red-700 bg-clip-text text-transparent">Collections</span>
+            </h1>
+            <p class="text-xl text-amber-700 max-w-3xl mx-auto mb-8">
+                Découvrez notre gamme complète de meubles artisanaux. Chaque pièce est unique et fabriquée avec passion par nos artisans qualifiés.
+            </p>
+            <div class="flex justify-center items-center space-x-4 text-amber-800">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-box text-red-600"></i>
+                    <span class="font-semibold">150+ Produits</span>
+                </div>
+                <span class="text-amber-400">•</span>
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-certificate text-red-600"></i>
+                    <span class="font-semibold">Qualité Garantie</span>
+                </div>
+                <span class="text-amber-400">•</span>
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-truck text-red-600"></i>
+                    <span class="font-semibold">Livraison Gratuite</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filters Section -->
+    <section class="py-8 bg-white sticky top-20 z-40 shadow-md">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-wrap justify-center gap-4">
+                <button class="filter-btn active px-6 py-3 rounded-full font-bold bg-amber-100 text-amber-900 hover:bg-red-600 hover:text-white transition" data-category="all">
+                    <i class="fas fa-th-large mr-2"></i>Tout
+                </button>
+                <button class="filter-btn px-6 py-3 rounded-full font-bold bg-amber-100 text-amber-900 hover:bg-red-600 hover:text-white transition" data-category="cuisine">
+                    <i class="fas fa-utensils mr-2"></i>Cuisines
+                </button>
+                <button class="filter-btn px-6 py-3 rounded-full font-bold bg-amber-100 text-amber-900 hover:bg-red-600 hover:text-white transition" data-category="salon">
+                    <i class="fas fa-couch mr-2"></i>Salons
+                </button>
+                <button class="filter-btn px-6 py-3 rounded-full font-bold bg-amber-100 text-amber-900 hover:bg-red-600 hover:text-white transition" data-category="chambre">
+                    <i class="fas fa-bed mr-2"></i>Chambres
+                </button>
+                <button class="filter-btn px-6 py-3 rounded-full font-bold bg-amber-100 text-amber-900 hover:bg-red-600 hover:text-white transition" data-category="bureau">
+                    <i class="fas fa-briefcase mr-2"></i>Bureaux
+                </button>
+                <button class="filter-btn px-6 py-3 rounded-full font-bold bg-amber-100 text-amber-900 hover:bg-red-600 hover:text-white transition" data-category="portes">
+                    <i class="fas fa-door-open mr-2"></i>Portes & Fenêtres
+                </button>
+            </div>
+
+            <!-- Sort and View Options -->
+            <div class="flex flex-wrap justify-between items-center mt-6 gap-4">
+                <div class="flex items-center space-x-3">
+                    <span class="text-amber-900 font-semibold">Trier par:</span>
+                    <select id="sortSelect" class="px-4 py-2 rounded-lg border-2 border-amber-200 focus:border-red-600 focus:outline-none bg-white text-amber-900 font-semibold">
+                        <option value="popular">Plus Populaires</option>
+                        <option value="price-low">Prix Croissant</option>
+                        <option value="price-high">Prix Décroissant</option>
+                        <option value="newest">Plus Récents</option>
+                        <option value="rating">Mieux Notés</option>
+                    </select>
+                </div>
+
+                <div class="flex items-center space-x-2">
+                    <button class="view-btn p-2 rounded-lg bg-red-600 text-white" data-view="grid">
+                        <i class="fas fa-th"></i>
+                    </button>
+                    <button class="view-btn p-2 rounded-lg bg-amber-200 text-amber-900" data-view="list">
+                        <i class="fas fa-list"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Grid -->
+    <section class="py-12 bg-amber-50">
+        <div class="container mx-auto px-4">
+            <div id="productsGrid" class="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                
+                <!-- Product Card 1 - Cuisine -->
+                <div class="product-card fade-in-up card-hover bg-white rounded-3xl overflow-hidden shadow-xl" data-category="cuisine">
+                    <div class="relative h-80">
+                        <img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?w=400&h=400&fit=crop" alt="Cuisine Moderne" class="w-full h-full object-cover">
+                        <div class="product-badge">POPULAIRE</div>
+                        <div class="absolute top-4 right-4 bg-white p-3 rounded-full shadow-lg cursor-pointer hover:bg-red-600 hover:text-white transition">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div class="product-overlay"></div>
+                        <button class="quick-view-btn bg-white text-amber-900 px-6 py-3 rounded-full font-bold hover:bg-amber-50 transition">
+                            <i class="fas fa-eye mr-2"></i>Aperçu Rapide
+                        </button>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs bg-amber-100 text-amber-900 px-3 py-1 rounded-full font-bold">Cuisine</span>
+                            <div class="flex items-center space-x-1">
+                                <i class="fas fa-star text-yellow-500 text-sm"></i>
+                                <span class="text-amber-900 font-bold text-sm">4.9</span>
+                                <span class="text-amber-600 text-xs">(156)</span>
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-bold text-amber-900 mb-2">Cuisine Moderne Premium</h3>
+                        <p class="text-amber-700 text-sm mb-4">Plan de travail granit, meubles hauts et bas</p>
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-400 line-through text-sm">750,000 FCFA</p>
+                                <p class="text-red-600 font-black text-2xl">580,000 FCFA</p>
+                            </div>
+                            <button class="bg-red-600 text-white p-3 rounded-full hover:bg-red-700 transition shadow-lg">
+                                <i class="fas fa-shopping-cart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Card 2 - Salon -->
+                <div class="product-card fade-in-up card-hover bg-white rounded-3xl overflow-hidden shadow-xl" data-category="salon">
+                    <div class="relative h-80">
+                        <img src="https://images.unsplash.com/photo-1540574163026-643ea20ade25?w=400&h=400&fit=crop" alt="Salon" class="w-full h-full object-cover">
+                        <div class="product-badge" style="background: #16a34a;">NOUVEAU</div>
+                        <div class="absolute top-4 right-4 bg-white p-3 rounded-full shadow-lg cursor-pointer hover:bg-red-600 hover:text-white transition">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div class="product-overlay"></div>
+                        <button class="quick-view-btn bg-white text-amber-900 px-6 py-3 rounded-full font-bold hover:bg-amber-50 transition">
+                            <i class="fas fa-eye mr-2"></i>Aperçu Rapide
+                        </button>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs bg-amber-100 text-amber-900 px-3 py-1 rounded-full font-bold">Salon</span>
+                            <div class="flex items-center space-x-1">
+                                <i class="fas fa-star text-yellow-500 text-sm"></i>
+                                <span class="text-amber-900 font-bold text-sm">4.8</span>
+                                <span class="text-amber-600 text-xs">(89)</span>
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-bold text-amber-900 mb-2">Ensemble Salon Confort</h3>
+                        <p class="text-amber-700 text-sm mb-4">Canapé 3 places + 2 fauteuils + table basse</p>
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-red-600 font-black text-2xl">420,000 FCFA</p>
+                            </div>
+                            <button class="bg-red-600 text-white p-3 rounded-full hover:bg-red-700 transition shadow-lg">
+                                <i class="fas fa-shopping-cart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Card 3 - Chambre -->
+                <div class="product-card fade-in-up card-hover bg-white rounded-3xl overflow-hidden shadow-xl" data-category="chambre">
+                    <div class="relative h-80">
+                        <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=400&h=400&fit=crop" alt="Chambre" class="w-full h-full object-cover">
+                        <div class="absolute top-4 right-4 bg-white p-3 rounded-full shadow-lg cursor-pointer hover:bg-red-600 hover:text-white transition">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div class="product-overlay"></div>
+                        <button class="quick-view-btn bg-white text-amber-900 px-6 py-3 rounded-full font-bold hover:bg-amber-50 transition">
+                            <i class="fas fa-eye mr-2"></i>Aperçu Rapide
+                        </button>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs bg-amber-100 text-amber-900 px-3 py-1 rounded-full font-bold">Chambre</span>
+                            <div class="flex items-center space-x-1">
+                                <i class="fas fa-star text-yellow-500 text-sm"></i>
+                                <span class="text-amber-900 font-bold text-sm">5.0</span>
+                                <span class="text-amber-600 text-xs">(124)</span>
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-bold text-amber-900 mb-2">Chambre Complète Royal</h3>
+                        <p class="text-amber-700 text-sm mb-4">Lit + armoire 3 portes + 2 chevets</p>
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-red-600 font-black text-2xl">650,000 FCFA</p>
+                            </div>
+                            <button class="bg-red-600 text-white p-3 rounded-full hover:bg-red-700 transition shadow-lg">
+                                <i class="fas fa-shopping-cart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Card 4 - Bureau -->
+                <div class="product-card fade-in-up card-hover bg-white rounded-3xl overflow-hidden shadow-xl" data-category="bureau">
+                    <div class="relative h-80">
+                        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=400&h=400&fit=crop" alt="Bureau" class="w-full h-full object-cover">
+                        <div class="product-badge" style="background: #ea580c;">-20%</div>
+                        <div class="absolute top-4 right-4 bg-white p-3 rounded-full shadow-lg cursor-pointer hover:bg-red-600 hover:text-white transition">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div class="product-overlay"></div>
+                        <button class="quick-view-btn bg-white text-amber-900 px-6 py-3 rounded-full font-bold hover:bg-amber-50 transition">
+                            <i class="fas fa-eye mr-2"></i>Aperçu Rapide
+                        </button>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs bg-amber-100 text-amber-900 px-3 py-1 rounded-full font-bold">Bureau</span>
+                            <div class="flex items-center space-x-1">
+                                <i class="fas fa-star text-yellow-500 text-sm"></i>
+                                <span class="text-amber-900 font-bold text-sm">4.7</span>
+                                <span class="text-amber-600 text-xs">(67)</span>
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-bold text-amber-900 mb-2">Bureau Executive Pro</h3>
+                        <p class="text-amber-700 text-sm mb-4">Bureau + fauteuil + rangements</p>
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-400 line-through text-sm">350,000 FCFA</p>
+                                <p class="text-red-600 font-black text-2xl">280,000 FCFA</p>
+                            </div>
+                            <button class="bg-red-600 text-white p-3 rounded-full hover:bg-red-700 transition shadow-lg">
+                                <i class="fas fa-shopping-cart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Card 5 - Cuisine -->
+                <div class="product-card fade-in-up card-hover bg-white rounded-3xl overflow-hidden shadow-xl" data-category="cuisine">
+                    <div class="relative h-80">
+                        <img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?w=400&h=400&fit=crop" alt="Cuisine" class="w-full h-full object-cover">
+                        <div class="absolute top-4 right-4 bg-white p-3 rounded-full shadow-lg cursor-pointer hover:bg-red-600 hover:text-white transition">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div class="product-overlay"></div>
+                        <button class="quick-view-btn bg-white text-amber-900 px-6 py-3 rounded-full font-bold hover:bg-amber-50 transition">
+                            <i class="fas fa-eye mr-2"></i>Aperçu Rapide
+                        </button>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs bg-amber-100 text-amber-900 px-3 py-1 rounded-full font-bold">Cuisine</span>
+                            <div class="flex items-center space-x-1">
+                                <i class="fas fa-star text-yellow-500 text-sm"></i>
+                                <span class="text-amber-900 font-bold text-sm">4.6</span>
+                                <span class="text-amber-600 text-xs">(45)</span>
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-bold text-amber-900 mb-2">Cuisine Américaine</h3>
+                        <p class="text-amber-700 text-sm mb-4">Îlot central + bar + meubles</p>
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-red-600 font-black text-2xl">890,000 FCFA</p>
+                            </div>
+                            <button class="bg-red-600 text-white p-3 rounded-full hover:bg-red-700 transition shadow-lg">
+                                <i class="fas fa-shopping-cart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Card 6 - Salon -->
+                <div class="product-card fade-in-up card-hover bg-white rounded-3xl overflow-hidden shadow-xl" data-category="salon">
+                    <div class="relative h-80">
+                        <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=400&h=400&fit=crop" alt="Table" class="w-full h-full object-cover">
+                        <div class="product-badge">BESTSELLER</div>
+                        <div class="absolute top-4 right-4 bg-white p-3 rounded-full shadow-lg cursor-pointer hover:bg-red-600 hover:text-white transition">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div class="product-overlay"></div>
+                        <button class="quick-view-btn bg-white text-amber-900 px-6 py-3 rounded-full font-bold hover:bg-amber-50 transition">
+                            <i class="fas fa-eye mr-2"></i>Aperçu Rapide
+                        </button>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs bg-amber-100 text-amber-900 px-3 py-1 rounded-full font-bold">Salon</span>
+                            <div class="flex items-center space-x-1">
+                                <i class="fas fa-star text-yellow-500 text-sm"></i>
+                                <span class="text-amber-900 font-bold text-sm">5.0</span>
+                                <span class="text-amber-600 text-xs">(203)</span>
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-bold text-amber-900 mb-2">Table Salle à Manger</h3>
+                        <p class="text-amber-700 text-sm mb-4">Bois massif 8 places + 8 chaises</p>
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-400 line-through text-sm">480,000 FCFA</p>
+                                <p class="text-red-600 font-black text-2xl">410,000 FCFA</p>
+                            </div>
+                            <button class="bg-red-600 text-white p-3 rounded-full hover:bg-red-700 transition shadow-lg">
+                                <i class="fas fa-shopping-cart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Card 7 - Chambre -->
+                <div class="product-card fade-in-up card-hover bg-white rounded-3xl overflow-hidden shadow-xl" data-category="chambre">
+                    <div class="relative h-80">
+                        <img src="https://images.unsplash.com/photo-1538688525198-9b88f6f53126?w=400&h=400&fit=crop" alt="Armoire" class="w-full h-full object-cover">
+                        <div class="absolute top-4 right-4 bg-white p-3 rounded-full shadow-lg cursor-pointer hover:bg-red-600 hover:text-white transition">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div class="product-overlay"></div>
+                        <button class="quick-view-btn bg-white text-amber-900 px-6 py-3 rounded-full font-bold hover:bg-amber-50 transition">
+                            <i class="fas fa-eye mr-2"></i>Aperçu Rapide
+                        </button>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs bg-amber-100 text-amber-900 px-3 py-1 rounded-full font-bold">Chambre</span>
+                            <div class="flex items-center space-x-1">
+                                <i class="fas fa-star text-yellow-500 text-sm"></i>
+                                <span class="text-amber-900 font-bold text-sm">4.9</span>
+                                <span class="text-amber-600 text-xs">(178)</span>
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-bold text-amber-900 mb-2">Armoire 4 Portes</h3>
+                        <p class="text-amber-700 text-sm mb-4">Grande capacité avec miroir central</p>
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-red-600 font-black text-2xl">540,000 FCFA</p>
+                            </div>
+                            <button class="bg-red-600 text-white p-3 rounded-full hover:bg-red-700 transition shadow-lg">
+                                <i class="fas fa-shopping-cart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Card 8 - Bureau -->
+                <div class="product-card fade-in-up

@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galerie - Moungo Bois Meuble</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes zoomIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 1.5rem;
+            cursor: pointer;
+            transition: all 0.4s ease;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+        }
+
+        .gallery-item img {
+            transition: transform 0.6s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.15);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 2rem;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .filter-btn.active {
+            background: linear-gradient(135deg, #dc2626, #991b1b);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .masonry-grid {
+            column-count: 1;
+            column-gap: 1.5rem;
+        }
+
+        @media (min-width: 640px) {
+            .masonry-grid {
+                column-count: 2;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .masonry-grid {
+                column-count: 3;
+            }
+        }
+
+        @media (min-width: 1280px) {
+            .masonry-grid {
+                column-count: 4;
+            }
+        }
+
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Modal Lightbox */
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.95);
+            z-index: 9999;
+            animation: zoomIn 0.3s ease;
+        }
+
+        .lightbox.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lightbox-content {
+            max-width: 90%;
+            max-height: 90%;
+            position: relative;
+            animation: zoomIn 0.4s ease;
+        }
+
+        .lightbox-content img {
+            max-width: 100%;
+            max-height: 90vh;
+            border-radius: 1rem;
+            box-shadow: 0 25px 100px rgba(0,0,0,0.5);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: -50px;
+            right: 0;
+            width: 40px;
+            height: 40px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .lightbox-close:hover {
+            background: #dc2626;
+            color: white;
+            transform: rotate(90deg);
+        }
+
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50px;
+            height: 50px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .lightbox-nav:hover {
+            background: #dc2626;
+            color: white;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .lightbox-prev {
+            left: 20px;
+        }
+
+        .lightbox-next {
+            right: 20px;
+        }
+
+        .stats-number {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .social-share {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            display: flex;
+            gap: 0.5rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .gallery-item:hover .social-share {
+            opacity: 1;
+        }
+
+        .like-btn {
+            position: absolute;
+            bottom: 1rem;
+            right: 1rem;
+            width: 50px;
+            height: 50px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            opacity: 0;
+        }
+
+        .gallery-item:hover .like-btn {
+            opacity: 1;
+        }
+
+        .like-btn:hover {
+            background: #dc2626;
+            color: white;
+            transform: scale(1.2);
+        }
+
+        .like-btn.liked {
+            background: #dc2626;
+            color: white;
+        }
+    </style>
+</head>
+<body class="bg-amber-50">
+    <!-- Header -->
+    <header class="bg-white/95 backdrop-blur-md shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-3">
+                    <div class="w-14 h-14 bg-gradient-to-br from-red-600 to-red-700 rounded-xl flex items-center justify-center shadow-lg">
+                        <i class="fas fa-tree text-white text-2xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold text-amber-900">Moungo Bois</h1>
+                        <p class="text-xs text-amber-700 font-semibold">Meuble d'Excellence</p>
+                    </div>
+                </div>
+
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="text-amber-900 hover:text-red-600 font-semibold transition">Accueil</a>
+                    <a href="collections.html" class="text-amber-900 hover:text-red-600 font-semibold transition">Collections</a>
+                    <a href="#" class="text-amber-900 hover:text-red-600 font-semibold transition">Nouveautés</a>
+                    <a href="galerie.html" class="text-red-600 font-semibold">Galerie</a>
+                    <a href="#" class="text-amber-900 hover:text-red-600 font-semibold transition">Avis</a>
+                    <button class="bg-red-600 text-white px-6 py-2 rounded-full font-semibold hover:bg-red-700 transition shadow-lg">
+                        <i class="fas fa-phone mr-2"></i>Contact
+                    </button>
+                </nav>
+
+                <button id="menuBtn" class="md:hidden text-amber-900 text-2xl">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="hidden md:hidden mt-4 pb-4 space-y-3 border-t pt-4">
+                <a href="index.html" class="block text-amber-900 hover:text-red-600 font-semibold">Accueil</a>
+                <a href="collections.html" class="block text-amber-900 hover:text-red-600 font-semibold">Collections</a>
+                <a href="#" class="block text-amber-900 hover:text-red-600 font-semibold">Nouveautés</a>
+                <a href="galerie.html" class="block text-red-600 font-semibold">Galerie</a>
+                <a href="#" class="block text-amber-900 hover:text-red-600 font-semibold">Avis</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <section class="bg-white border-b">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex items-center gap-2 text-amber-700 flex-wrap">
+                <a href="index.html" class="hover:text-red-600 transition"><i class="fas fa-home"></i></a>
+                <i class="fas fa-chevron-right text-xs"></i>
+                <span class="text-amber-900 font-semibold">Galerie</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hero Section -->
+    <section class="relative bg-gradient-to-br from-amber-100 via-white to-red-50 py-16">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-5xl md:text-7xl font-black text-amber-900 mb-6">
+                Notre <span class="bg-gradient-to-r from-red-600 to-red-700 bg-clip-text text-transparent">Galerie</span>
+            </h1>
+            <p class="text-xl text-amber-700 max-w-3xl mx-auto mb-8">
+                Découvrez nos plus belles réalisations. Chaque projet raconte une histoire d'artisanat et de passion.
+            </p>
+
+            <!-- Stats -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-4xl mx-auto">
+                <div>
+                    <p class="stats-number">500+</p>
+                    <p class="text-amber-900 font-bold">Projets Réalisés</p>
+                </div>
+                <div>
+                    <p class="stats-number">50K+</p>
+                    <p class="text-amber-900 font-bold">Photos Partagées</p>
+                </div>
+                <div>
+                    <p class="stats-number">1000+</p>
+                    <p class="text-amber-900 font-bold">Clients Satisfaits</p>
+                </div>
+                <div>
+                    <p class="stats-number">100%</p>
+                    <p class="text-amber-900 font-bold">Satisfaction</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Media Links -->
+    <section class="py-12 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-wrap justify-center items-center gap-6">
+                <div class="text-center">
+                    <p class="text-amber-900 font-bold mb-4 text-lg">Suivez-nous sur les réseaux sociaux</p>
+                </div>
+                <button class="bg-gradient-to-r from-purple-600 to-pink-600 text-white px-8 py-4 rounded-full font-bold hover:shadow-2xl transition flex items-center space-x-3">
+                    <i class="fab fa-instagram text-2xl"></i>
+                    <div class="text-left">
+                        <p class="text-sm">Instagram</p>
+                        <p class="text-xs opacity-80">@moungobois</p>
+                    </div>
+                </button>
+                <button class="bg-blue-600 text-white px-8 py-4 rounded-full font-bold hover:shadow-2xl transition flex items-center space-x-3">
+                    <i class="fab fa-facebook text-2xl"></i>
+                    <div class="text-left">
+                        <p class="text-sm">Facebook</p>
+                        <p class="text-xs opacity-80">Moungo Bois</p>
+                    </div>
+                </button>
+                <button class="bg-green-600 text-white px-8 py-4 rounded-full font-bold hover:shadow-2xl transition flex items-center space-x-3">
+                    <i class="fab fa-whatsapp text-2xl"></i>
+                    <div class="text-left">
+                        <p class="text-sm">WhatsApp</p>
+                        <p class="text-xs opacity-80">+237 6XX XXX</p>
+                    </div>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filters Section -->
+    <section class="py-8 bg-amber-50 sticky top-20 z-40 shadow-md">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-wrap justify-center gap-4">
+                <button class="filter-btn active px-6 py-3 rounded-full font-bold bg-amber-100 text-amber-900 hover:bg-red-600 hover:text-white transition" data-category="all">
+                    <i class="fas fa-th-large mr-2"></i>Tout Voir
+                </button>
+                <button class="filter-btn px-6 py-3 rounded-full font-bold bg-amber-100 text-amber-900 hover:bg-red-600 hover:text-white transition" data-category="cuisine">
+                    <i class="fas fa-utensils mr-2"></i>Cuisines
+                </button>
+                <button class="filter-btn px-6 py-3 rounded-full font-bold bg-amber-100 text-amber-900 hover:bg-red-600 hover:text-white transition" data-category="salon">
+                    <i class="fas fa-couch mr-2"></i>Salons
+                </button>
+                <button class="filter-btn px-6 py-3 rounded-full font-bold bg-amber-100 text-amber-900 hover:bg-red-600 hover:text-white transition" data-category="chambre">
+                    <i class="fas fa-bed mr-2"></i>Chambres
+                </button>
+                <button class="filter-btn px-6 py-3 rounded-full font-bold bg-amber-100 text-amber-900 hover:bg-red-600 hover:text-white transition" data-category="bureau">
+                    <i class="fas fa-briefcase mr-2"></i>Bureaux
+                </button>
+                <button class="filter-btn px-6 py-3 rounded-full font-bold bg-amber-100 text-amber-900 hover:bg-red-600 hover:text-white transition" data-category="exterieur">
+                    <i class="fas fa-tree mr-2"></i>Extérieur
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Masonry Grid -->
+    <section class="py-12 bg-amber-50">
+        <div class="container mx-auto px-4">
+            <div class="masonry-grid" id="galleryGrid">
+                
+                <!-- Gallery Item 1 -->
+                <div class="masonry-item gallery-item" data-category="cuisine">
+                    <img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?w=600&h=800&fit=crop" alt="Cuisine moderne" class="w-full">
+                    <div class="social-share">
+                        <button class="w-10 h-10 bg-white rounded-full flex items-center justify-center hover:bg-blue-600 hover:text-white transition">
+                            <i class="fab fa-facebook"></i>
+                        </button>
+                        <button class="w-10 h-10 bg-white rounded-full flex items-center justify-center hover:bg-pink-600 hover:text-white transition">
+                            <i class="fab fa-instagram"></i>
+                        </button>
+                    </div>
+                    <button class="like-btn" data-likes="245">
+                        <i class="fas fa-heart"></i>
+                    </button>
+                    <div class="gallery-overlay">
+                        <h3 class="text-white text-2xl font-bold mb-2">Cuisine Moderne Premium</h3>
+                        <p class="text-gray-300 mb-3">Douala, Akwa</p>
+                        <div class="flex items-center space-x-4 text-white">
+                            <span><i class="fas fa-heart mr-2"></i>278 likes</span>
+                            <span><i class="fas fa-comment mr-2"></i>41 commentaires</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 10 -->
+                <div class="masonry-item gallery-item" data-category="cuisine">
+                    <img src="https://images.unsplash.com/photo-1556185781-a47769abb7aa?w=600&h=650&fit=crop" alt="Cuisine compacte" class="w-full">
+                    <div class="social-share">
+                        <button class="w-10 h-10 bg-white rounded-full flex items-center justify-center hover:bg-blue-600 hover:text-white transition">
+                            <i class="fab fa-facebook"></i>
+                        </button>
+                        <button class="w-10 h-10 bg-white rounded-full flex items-center justify-center hover:bg-pink-600 hover:text-white transition">
+                            <i class="fab fa-instagram"></i>
+                        </button>
+                    </div>
+                    <button class="like-btn" data-likes="334">
+                        <i class="fas fa-heart"></i>
+                    </button>
+                    <div class="gallery-overlay">
+                        <h3 class="text-white text-2xl font-bold mb-2">Cuisine Compacte</h3>
+                        <p class="text-gray-300 mb-3">Douala, Logbaba</p>
+                        <div class="flex items-center space-x-4 text-white">
+                            <span><i class="fas fa-heart mr-2"></i>334 likes</span>
+                            <span><i class="fas fa-comment mr-2"></i>49 commentaires</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 11 -->
+                <div class="masonry-item gallery-item" data-category="salon">
+                    <img src="https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?w=600&h=700&fit=crop" alt="Meuble TV" class="w-full">
+                    <div class="social-share">
+                        <button class="w-10 h-10 bg-white rounded-full flex items-center justify-center hover:bg-blue-600 hover:text-white transition">
+                            <i class="fab fa-facebook"></i>
+                        </button>
+                        <button class="w-10 h-10 bg-white rounded-full flex items-center justify-center hover:bg-pink-600 hover:text-white transition">
+                            <i class="fab fa-instagram"></i>
+                        </button>
+                    </div>
+                    <button class="like-btn" data-likes="267">
+                        <i class="fas fa-heart"></i>
+                    </button>
+                    <div class="gallery-overlay">
+                        <h3 class="text-white text-2xl font-bold mb-2">Meuble TV Design</h3>
+                        <p class="text-gray-300 mb-3">Douala, Bonapriso</p>
+                        <div class="flex items-center space-x-4 text-white">
+                            <span><i class="fas fa-heart mr-2"></i>267 likes</span>
+                            <span><i class="fas fa-comment mr-2"></i>38 commentaires</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 12 -->
+                <div class="masonry-item gallery-item" data-category="exterieur">
+                    <img src="https://images.unsplash.com/photo-1534172553444-06f2b49f75e0?w=600&h=800&fit=crop" alt="Porte extérieure" class="w-full">
+                    <div class="social-share">
+                        <button class="w-10 h-10 bg-white rounded-full flex items-center justify-center hover:bg-blue-600 hover:text-white transition">
+                            <i class="fab fa-facebook"></i>
+                        </button>
+                        <button class="w-10 h-10 bg-white rounded-full flex items-center justify-center hover:bg-pink-600 hover:text-white transition">
+                            <i class="fab fa-instagram"></i>
+                        </button>
+                    </div>
+                    <button class="like-btn" data-likes="389">
+                        <i class="fas fa-heart"></i>
+                    </button>
+                    <div class="gallery-overlay">
+                        <h3 class="text-white text-2xl font-bold mb-2">Porte d'Entrée Premium</h3>
+                        <p class="text-gray-300 mb-3">Douala, Akwa</p>
+                        <div class="flex items-center space-x-4 text-white">
+                            <span><i class="fas fa-heart mr-2"></i>389 likes</span>
+                            <span><i class="fas fa-comment mr-2"></i>56 commentaires</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 13 -->
+                <div class="masonry-item gallery-item" data-category="chambre">
+                    <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=600&h=650&fit=crop" alt="Lit design" class="w-full">
+                    <div class="social-share">
+                        <button class="w-10 h-10 bg-white rounded-full flex items-center justify-center hover:bg-blue-600 hover:text-white transition">
+                            <i class="fab fa-facebook"></i>
+                        </button>
+                        <button class="w-10 h-10 bg-white rounded-full flex items-center justify-center hover:bg-pink-600 hover:text-white transition">
+                            <i class="fab fa-instagram"></i>
+                        </button>
+                    </div>
+                    <button class="like-btn" data-likes="412">
+                        <i class="fas fa-heart"></i>
+                    </button>
+                    <div class="gallery-overlay">
+                        <h3 class="text-white text-2xl font-bold mb-2">Lit King Size</h3>
+                        <p class="text-gray-300 mb-3">Douala, Bonanjo</p>
+                        <div class="flex items-center space-x-4 text-white">
+                            <span><i class="fas fa-heart mr-2"></i>412 likes</span>
+                            <span><i class="fas fa-comment mr-2"></i>63 commentaires</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 14 -->
+                <div class="masonry-item gallery-item" data-category="bureau">
+                    <img src="https://images.unsplash.com/photo-1595428774223-ef52624120d2?w=600&h=700&fit=crop" alt="Bureau moderne" class="w-full">
+                    <div class="social-share">
+                        <button class="w-10 h-10 bg-white rounded-full flex items-center justify-center hover:bg-blue-600 hover:text-white transition">
+                            <i class="fab fa-facebook"></i>
+                        </button>
+                        <button class="w-10 h-10 bg-white rounded-full flex items-center justify-center hover:bg-pink-600 hover:text-white transition">
+                            <i class="fab fa-instagram"></i>
+                        </button>
+                    </div>
+                    <button class="like-btn" data-likes="223">
+                        <i class="fas fa-heart"></i>
+                    </button>
+                    <div class="gallery-overlay">
+                        <h3 class="text-white text-2xl font-bold mb-2">Bureau Minimaliste</h3>
+                        <p class="text-gray-300 mb-3">Douala, Bali</p>
+                        <div class="flex items-center space-x-4 text-white">
+                            <span><i class="fas fa-heart mr-2"></i>223 likes</span>
+                            <span><i class="fas fa-comment mr-2"></i>35 commentaires</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 15 -->
+                <div class="masonry-item gallery-item" data-category="salon">
+                    <img src="https://images.unsplash.com/photo-1618220179428-22790b461013?w=600&h=900&fit=crop" alt="Canapé" class="w-full">
+                    <div class="social-share">
+                        <button class="w-10 h-10 bg-white rounded-full flex items-center justify-center hover:bg-blue-600 hover:text-white transition">
+                            <i class="fab fa-facebook"></i>
+                        </button>
+                        <button class="w-10 h-10 bg-white rounded-full flex items-center justify-center hover:bg-pink-600 hover:text-white transition">
+                            <i class="fab fa-instagram"></i>
+                        </button>
+                    </div>
+                    <button class="like-btn" data-likes="501">
+                        <i class="fas fa-heart"></i>
+                    </button>
+                    <div class="gallery-overlay">
+                        <h3 class="text-white text-2xl font-bold mb-2">Ensemble Salon Premium</h3>
+                        <p class="text-gray-300 mb-3">Douala, Bonapriso</p>
+                        <div class="flex items-center space-x-4 text-white">
+                            <span><i class="fas fa-heart mr-2"></i>501 likes</span>
+                            <span><i class="fas fa-comment mr-2"></i>89 commentaires</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 16 -->
+                <div class="masonry-item gallery-item" data-category="exterieur">
+                    <img src="https://images.unsplash.com/photo-1519710164239-da123dc03ef4?w=600&h=650&fit=crop" alt="Fenêtres" class="w-full">
+                    <div class="social-share">
+                        <button class="w-10 h-10 bg-white rounded-full flex items-center justify-center hover:bg-blue-600 hover:text-white transition">
+                            <i class="fab fa-facebook"></i>
+                        </button>
+                        <button class="w-10 h-10 bg-white rounded-full flex items-center justify-center hover:bg-pink-600 hover:text-white transition">
+                            <i class="fab fa-instagram"></i>
+                        </button>
+                    </div>
+                    <button class="like-btn" data-likes="167">
+                        <i class="fas fa-heart"></i>
+                    </button>
+                    <div class="gallery-overlay">
+                        <h3 class="text-white text-2xl font-bold mb-2">Fenêtres Double Vitrage</h3>
+                        <p class="text-gray-300 mb-3">Douala, Akwa</p>
+                        <div class="flex items-center space-x-4 text-white">
+                            <span><i class="fas fa-heart mr-2"></i>167 likes</span>
+                            <span><i class="fas fa-comment mr-2"></i>24 commentaires</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Load More Button -->
+            <div class="text-center mt-12">
+                <button id="loadMoreBtn" class="bg-red-600 text-white px-10 py-4 rounded-full font-bold text-lg hover:bg-red-700 transition shadow-xl">
+                    <i class="fas fa-images mr-2"></i>Charger Plus de Photos
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Instagram Feed Section -->
+    <section class="py-16 bg-gradient-to-br from-purple-600 to-pink-600">
+        <div class="container mx-auto px-4 text-center text-white">
+            <i class="fab fa-instagram text-6xl mb-6"></i>
+            <h2 class="text-4xl md:text-5xl font-black mb-4">@moungobois</h2>
+            <p class="text-xl mb-8 max-w-2xl mx-auto opacity-90">
+                Suivez-nous sur Instagram pour découvrir nos dernières créations et nos coulisses
+            </p>
+            <button class="bg-white text-purple-600 px-10 py-4 rounded-full font-bold text-lg hover:bg-gray-100 transition shadow-xl">
+                <i class="fab fa-instagram mr-2"></i>Suivre sur Instagram
+            </button>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 bg-gradient-to-r from-amber-800 to-amber-900">
+        <div class="container mx-auto px-4 text-center text-white">
+            <h2 class="text-4xl md:text-5xl font-black mb-6">Inspiré par Notre Travail ?</h2>
+            <p class="text-xl mb-8 max-w-2xl mx-auto opacity-90">
+                Transformez votre espace avec nos créations sur-mesure. Contactez-nous pour donner vie à vos idées !
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <button class="bg-red-600 text-white px-10 py-4 rounded-full font-bold text-lg hover:bg-red-700 transition shadow-xl">
+                    <i class="fas fa-pencil-ruler mr-2"></i>Demander un Devis
+                </button>
+                <button class="bg-white text-amber-900 px-10 py-4 rounded-full font-bold text-lg hover:bg-gray-100 transition shadow-xl">
+                    <i class="fas fa-phone mr-2"></i>Nous Appeler
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-amber-900 text-white py-16">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-12 mb-12">
+                <div>
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="w-12 h-12 bg-red-600 rounded-xl flex items-center justify-center">
+                            <i class="fas fa-tree text-white text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold">Moungo Bois</h3>
+                            <p class="text-xs text-amber-200">Meuble d'Excellence</p>
+                        </div>
+                    </div>
+                    <p class="text-amber-200 mb-6">Menuiserie d'excellence depuis 2023. Conception, fabrication et pose de menuiseries de qualité.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-amber-800 rounded-full flex items-center justify-center hover:bg-red-600 transition">
+                            <i class="fab fa-facebook"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-amber-800 rounded-full flex items-center justify-center hover:bg-red-600 transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-amber-800 rounded-full flex items-center justify-center hover:bg-red-600 transition">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-amber-800 rounded-full flex items-center justify-center hover:bg-red-600 transition">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-xl font-bold mb-6">Liens Rapides</h3>
+                    <ul class="space-y-3">
+                        <li><a href="index.html" class="text-amber-200 hover:text-white transition flex items-center"><i class="fas fa-chevron-right mr-2 text-xs"></i>Accueil</a></li>
+                        <li><a href="collections.html" class="text-amber-200 hover:text-white transition flex items-center"><i class="fas fa-chevron-right mr-2 text-xs"></i>Collections</a></li>
+                        <li><a href="#" class="text-amber-200 hover:text-white transition flex items-center"><i class="fas fa-chevron-right mr-2 text-xs"></i>Nouveautés</a></li>
+                        <li><a href="galerie.html" class="text-amber-200 hover:text-white transition flex items-center"><i class="fas fa-chevron-right mr-2 text-xs"></i>Galerie</a></li>
+                        <li><a href="#" class="text-amber-200 hover:text-white transition flex items-center"><i class="fas fa-chevron-right mr-2 text-xs"></i>Contact</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-xl font-bold mb-6">Nos Services</h3>
+                    <ul class="space-y-3">
+                        <li class="text-amber-200 flex items-center"><i class="fas fa-check mr-2 text-red-400"></i>Meubles Cuisine</li>
+                        <li class="text-amber-200 flex items-center"><i class="fas fa-check mr-2 text-red-400"></i>Mobilier Salon</li>
+                        <li class="text-amber-200 flex items-center"><i class="fas fa-check mr-2 text-red-400"></i>Chambres</li>
+                        <li class="text-amber-200 flex items-center"><i class="fas fa-check mr-2 text-red-400"></i>Bureaux</li>
+                        <li class="text-amber-200 flex items-center"><i class="fas fa-check mr-2 text-red-400"></i>Portes & Fenêtres</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-xl font-bold mb-6">Contact</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start space-x-3">
+                            <i class="fas fa-phone text-red-400 mt-1"></i>
+                            <div>
+                                <p class="font-bold">Téléphone</p>
+                                <p class="text-amber-200">+237 6XX XXX XXX</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <i class="fas fa-envelope text-red-400 mt-1"></i>
+                            <div>
+                                <p class="font-bold">Email</p>
+                                <p class="text-amber-200">contact@moungobois.cm</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <i class="fas fa-map-marker-alt text-red-400 mt-1"></i>
+                            <div>
+                                <p class="font-bold">Adresse</p>
+                                <p class="text-amber-200">Douala, Cameroun</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-amber-700 pt-8">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <p class="text-amber-200 text-center md:text-left mb-4 md:mb-0">
+                        &copy; 2025 Moungo Bois Meuble. Tous droits réservés.
+                    </p>
+                    <p class="text-amber-200 text-center md:text-right">
+                        Développé avec <i class="fas fa-heart text-red-500"></i> par <span class="font-bold">Digital Web Center</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="lightbox">
+        <div class="lightbox-content">
+            <div class="lightbox-close" id="closeLightbox">
+                <i class="fas fa-times text-xl"></i>
+            </div>
+            <div class="lightbox-nav lightbox-prev" id="prevImage">
+                <i class="fas fa-chevron-left text-xl"></i>
+            </div>
+            <div class="lightbox-nav lightbox-next" id="nextImage">
+                <i class="fas fa-chevron-right text-xl"></i>
+            </div>
+            <img id="lightboxImage" src="" alt="Gallery Image">
+        </div>
+    </div>
+
+    <!-- Scroll to Top Button -->
+    <button id="scrollTopBtn" class="fixed bottom-8 right-8 bg-red-600 text-white w-14 h-14 rounded-full shadow-2xl hover:bg-red-700 transition hidden items-center justify-center z-50">
+        <i class="fas fa-arrow-up text-xl"></i>
+    </button>
+
+    <script>
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Filter Functionality
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const galleryItems = document.querySelectorAll('.gallery-item');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                const category = btn.getAttribute('data-category');
+
+                galleryItems.forEach(item => {
+                    if (category === 'all' || item.getAttribute('data-category') === category) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Like Button Functionality
+        const likeBtns = document.querySelectorAll('.like-btn');
+
+        likeBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                btn.classList.toggle('liked');
+                let likes = parseInt(btn.getAttribute('data-likes'));
+                if (btn.classList.contains('liked')) {
+                    likes++;
+                } else {
+                    likes--;
+                }
+                btn.setAttribute('data-likes', likes);
+            });
+        });
+
+        // Lightbox Functionality
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImage = document.getElementById('lightboxImage');
+        const closeLightbox = document.getElementById('closeLightbox');
+        const prevImage = document.getElementById('prevImage');
+        const nextImage = document.getElementById('nextImage');
+        let currentImageIndex = 0;
+        const galleryImages = Array.from(document.querySelectorAll('.gallery-item img'));
+
+        galleryItems.forEach((item, index) => {
+            item.addEventListener('click', () => {
+                const img = item.querySelector('img');
+                lightboxImage.src = img.src;
+                currentImageIndex = galleryImages.indexOf(img);
+                lightbox.classList.add('active');
+            });
+        });
+
+        closeLightbox.addEventListener('click', () => {
+            lightbox.classList.remove('active');
+        });
+
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) {
+                lightbox.classList.remove('active');
+            }
+        });
+
+        prevImage.addEventListener('click', (e) => {
+            e.stopPropagation();
+            currentImageIndex = (currentImageIndex - 1 + galleryImages.length) % galleryImages.length;
+            lightboxImage.src = galleryImages[currentImageIndex].src;
+        });
+
+        nextImage.addEventListener('click', (e) => {
+            e.stopPropagation();
+            currentImageIndex = (currentImageIndex + 1) % galleryImages.length;
+            lightboxImage.src = galleryImages[currentImageIndex].src;
+        });
+
+        // Keyboard navigation for lightbox
+        document.addEventListener('keydown', (e) => {
+            if (lightbox.classList.contains('active')) {
+                if (e.key === 'Escape') {
+                    lightbox.classList.remove('active');
+                } else if (e.key === 'ArrowLeft') {
+                    prevImage.click();
+                } else if (e.key === 'ArrowRight') {
+                    nextImage.click();
+                }
+            }
+        });
+
+        // Scroll to Top Button
+        const scrollTopBtn = document.getElementById('scrollTopBtn');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                scrollTopBtn.classList.remove('hidden');
+                scrollTopBtn.classList.add('flex');
+            } else {
+                scrollTopBtn.classList.add('hidden');
+                scrollTopBtn.classList.remove('flex');
+            }
+        });
+
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    mobileMenu.classList.add('hidden');
+                }
+            });
+        });
+
+        // Load More Button (simulation)
+        const loadMoreBtn = document.getElementById('loadMoreBtn');
+        loadMoreBtn.addEventListener('click', () => {
+            alert('Chargement de plus de photos... (fonctionnalité à implémenter)');
+        });
+    </script>
+</body>
+</html>2"></i>245 likes</span>
+                            <span><i class="fas fa-comment mr-2"></i>34 commentaires</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 2 -->
+                <div class="masonry-item gallery-item" data-category="salon">
+                    <img src="https://images.unsplash.com/photo-1540574163026-643ea20ade25?w=600&h=600&fit=crop" alt="Salon" class="w-full">
+                    <div class="social-share">
+                        <button class="w-10 h-10 bg-white rounded-full flex items-center justify-center hover:bg-blue-600 hover:text-white transition">
+                            <i class="fab fa-facebook"></i>
+                        </button>
+                        <button class="w-10 h-10 bg-white rounded-full flex items-center justify-center hover:bg-pink-600 hover:text-white transition">
+                            <i class="fab fa-instagram"></i>
+                        </button>
+                    </div>
+                    <button class="like-btn" data-likes="189">
+                        <i class="fas fa-heart"></i>
+                    </button>
+                    <div class="gallery-overlay">
+                        <h3 class="text-white text-2xl font-bold mb-2">Salon Élégant</h3>
+                        <p class="text-gray-300 mb-3">Douala, Bonapriso</p>
+                        <div class="flex items-center space-x-4 text-white">
+                            <span><i class="fas fa-heart mr-2"></i>189 likes</span>
+                            <span><i class="fas fa-comment mr-2"></i>28 commentaires</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 3 -->
+                <div class="masonry-item gallery-item" data-category="chambre">
+                    <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=600&h=900&fit=crop" alt="Chambre" class="w-full">
+                    <div class="social-share">
+                        <button class="w-10 h-10 bg-white rounded-full flex items-center justify-center hover:bg-blue-600 hover:text-white transition">
+                            <i class="fab fa-facebook"></i>
+                        </button>
+                        <button class="w-10 h-10 bg-white rounded-full flex items-center justify-center hover:bg-pink-600 hover:text-white transition">
+                            <i class="fab fa-instagram"></i>
+                        </button>
+                    </div>
+                    <button class="like-btn" data-likes="312">
+                        <i class="fas fa-heart"></i>
+                    </button>
+                    <div class="gallery-overlay">
+                        <h3 class="text-white text-2xl font-bold mb-2">Chambre Royale</h3>
+                        <p class="text-gray-300 mb-3">Douala, Bonanjo</p>
+                        <div class="flex items-center space-x-4 text-white">
+                            <span><i class="fas fa-heart mr-2"></i>312 likes</span>
+                            <span><i class="fas fa-comment mr-2"></i>45 commentaires</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 4 -->
+                <div class="masonry-item gallery-item" data-category="bureau">
+                    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&h=700&fit=crop" alt="Bureau" class="w-full">
+                    <div class="social-share">
+                        <button class="w-10 h-10 bg-white rounded-full flex items-center justify-center hover:bg-blue-600 hover:text-white transition">
+                            <i class="fab fa-facebook"></i>
+                        </button>
+                        <button class="w-10 h-10 bg-white rounded-full flex items-center justify-center hover:bg-pink-600 hover:text-white transition">
+                            <i class="fab fa-instagram"></i>
+                        </button>
+                    </div>
+                    <button class="like-btn" data-likes="156">
+                        <i class="fas fa-heart"></i>
+                    </button>
+                    <div class="gallery-overlay">
+                        <h3 class="text-white text-2xl font-bold mb-2">Bureau Executive</h3>
+                        <p class="text-gray-300 mb-3">Douala, Akwa</p>
+                        <div class="flex items-center space-x-4 text-white">
+                            <span><i class="fas fa-heart mr-2"></i>156 likes</span>
+                            <span><i class="fas fa-comment mr-2"></i>22 commentaires</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 5 -->
+                <div class="masonry-item gallery-item" data-category="cuisine">
+                    <img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?w=600&h=650&fit=crop" alt="Cuisine" class="w-full">
+                    <div class="social-share">
+                        <button class="w-10 h-10 bg-white rounded-full flex items-center justify-center hover:bg-blue-600 hover:text-white transition">
+                            <i class="fab fa-facebook"></i>
+                        </button>
+                        <button class="w-10 h-10 bg-white rounded-full flex items-center justify-center hover:bg-pink-600 hover:text-white transition">
+                            <i class="fab fa-instagram"></i>
+                        </button>
+                    </div>
+                    <button class="like-btn" data-likes="423">
+                        <i class="fas fa-heart"></i>
+                    </button>
+                    <div class="gallery-overlay">
+                        <h3 class="text-white text-2xl font-bold mb-2">Cuisine Américaine</h3>
+                        <p class="text-gray-300 mb-3">Douala, Logbaba</p>
+                        <div class="flex items-center space-x-4 text-white">
+                            <span><i class="fas fa-heart mr-2"></i>423 likes</span>
+                            <span><i class="fas fa-comment mr-2"></i>67 commentaires</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 6 -->
+                <div class="masonry-item gallery-item" data-category="salon">
+                    <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=600&h=600&fit=crop" alt="Table" class="w-full">
+                    <div class="social-share">
+                        <button class="w-10 h-10 bg-white rounded-full flex items-center justify-center hover:bg-blue-600 hover:text-white transition">
+                            <i class="fab fa-facebook"></i>
+                        </button>
+                        <button class="w-10 h-10 bg-white rounded-full flex items-center justify-center hover:bg-pink-600 hover:text-white transition">
+                            <i class="fab fa-instagram"></i>
+                        </button>
+                    </div>
+                    <button class="like-btn" data-likes="356">
+                        <i class="fas fa-heart"></i>
+                    </button>
+                    <div class="gallery-overlay">
+                        <h3 class="text-white text-2xl font-bold mb-2">Table Salle à Manger</h3>
+                        <p class="text-gray-300 mb-3">Douala, Bonapriso</p>
+                        <div class="flex items-center space-x-4 text-white">
+                            <span><i class="fas fa-heart mr-2"></i>356 likes</span>
+                            <span><i class="fas fa-comment mr-2"></i>52 commentaires</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 7 -->
+                <div class="masonry-item gallery-item" data-category="chambre">
+                    <img src="https://images.unsplash.com/photo-1538688525198-9b88f6f53126?w=600&h=800&fit=crop" alt="Armoire" class="w-full">
+                    <div class="social-share">
+                        <button class="w-10 h-10 bg-white rounded-full flex items-center justify-center hover:bg-blue-600 hover:text-white transition">
+                            <i class="fab fa-facebook"></i>
+                        </button>
+                        <button class="w-10 h-10 bg-white rounded-full flex items-center justify-center hover:bg-pink-600 hover:text-white transition">
+                            <i class="fab fa-instagram"></i>
+                        </button>
+                    </div>
+                    <button class="like-btn" data-likes="198">
+                        <i class="fas fa-heart"></i>
+                    </button>
+                    <div class="gallery-overlay">
+                        <h3 class="text-white text-2xl font-bold mb-2">Armoire Sur-Mesure</h3>
+                        <p class="text-gray-300 mb-3">Douala, Bali</p>
+                        <div class="flex items-center space-x-4 text-white">
+                            <span><i class="fas fa-heart mr-2"></i>198 likes</span>
+                            <span><i class="fas fa-comment mr-2"></i>31 commentaires</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 8 -->
+                <div class="masonry-item gallery-item" data-category="bureau">
+                    <img src="https://images.unsplash.com/photo-1567016432779-094069958ea5?w=600&h=700&fit=crop" alt="Bibliothèque" class="w-full">
+                    <div class="social-share">
+                        <button class="w-10 h-10 bg-white rounded-full flex items-center justify-center hover:bg-blue-600 hover:text-white transition">
+                            <i class="fab fa-facebook"></i>
+                        </button>
+                        <button class="w-10 h-10 bg-white rounded-full flex items-center justify-center hover:bg-pink-600 hover:text-white transition">
+                            <i class="fab fa-instagram"></i>
+                        </button>
+                    </div>
+                    <button class="like-btn" data-likes="445">
+                        <i class="fas fa-heart"></i>
+                    </button>
+                    <div class="gallery-overlay">
+                        <h3 class="text-white text-2xl font-bold mb-2">Bibliothèque Moderne</h3>
+                        <p class="text-gray-300 mb-3">Douala, Akwa</p>
+                        <div class="flex items-center space-x-4 text-white">
+                            <span><i class="fas fa-heart mr-2"></i>445 likes</span>
+                            <span><i class="fas fa-comment mr-2"></i>78 commentaires</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 9 -->
+                <div class="masonry-item gallery-item" data-category="exterieur">
+                    <img src="https://images.unsplash.com/photo-1615875605825-5eb9bb5d52ac?w=600&h=900&fit=crop" alt="Terrasse" class="w-full">
+                    <div class="social-share">
+                        <button class="w-10 h-10 bg-white rounded-full flex items-center justify-center hover:bg-blue-600 hover:text-white transition">
+                            <i class="fab fa-facebook"></i>
+                        </button>
+                        <button class="w-10 h-10 bg-white rounded-full flex items-center justify-center hover:bg-pink-600 hover:text-white transition">
+                            <i class="fab fa-instagram"></i>
+                        </button>
+                    </div>
+                    <button class="like-btn" data-likes="278">
+                        <i class="fas fa-heart"></i>
+                    </button>
+                    <div class="gallery-overlay">
+                        <h3 class="text-white text-2xl font-bold mb-2">Terrasse en Bois</h3>
+                        <p class="text-gray-300 mb-3">Douala, Bonanjo</p>
+                        <div class="flex items-center space-x-4 text-white">
+                            <span><i class="fas fa-heart mr-2"></i>278 likes</span>
+                            <span><i class="fas fa-comment mr-2"></i>40 commentaires</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Gallery Item 10 -->
+                <div class="masonry-item gallery-item" data-category="cuisine">
+                    <img src="https://images.unsplash.com/photo-1504384308090-c89411f5b39e?w=600&h=650&fit=crop" alt="Îlot de cuisine" class="w-full">
+                    <div class="social-share">
+                        <button class="w-10 h-10 bg-white rounded-full flex items-center justify-center hover:bg-blue-600 hover:text-white transition">
+                            <i class="fab fa-facebook"></i>
+                        </button>
+                        <button class="w-10 h-10 bg-white rounded-full flex items-center justify-center hover:bg-pink-600 hover:text-white transition">
+                            <i class="fab fa-instagram"></i>
+                        </button>
+                    </div>
+                    <button class="like-btn" data-likes="389">
+                        <i class="fas fa-heart"></i>
+                    </button>
+                    <div class="gallery-overlay">
+                        <h3 class="text-white text-2xl font-bold mb-2">Îlot de Cuisine Moderne</h3>
+                        <p class="text-gray-300 mb-3">Douala, Logbaba</p>
+                        <div class="flex items-center space-x-4 text-white">
+                            <span><i class="fas fa-heart mr-2"></i>389 likes</span>
+                            <span><i class="fas fa-comment mr-2"></i>59 commentaires</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Gallery Item 11 -->
+                <div class="masonry-item gallery-item" data-category="chambre">
+                    <img src="https://images.unsplash.com/photo-1522708323590-d24b3f3c5f1f?w=600&h=800&fit=crop" alt="Lit" class="w-full">
+                    <div class="social-share">
+                        <button class="w-10 h-10 bg-white rounded-full flex items-center justify-center hover:bg-blue-600 hover:text-white transition">
+                            <i class="fab fa-facebook"></i>
+                        </button>
+                        <button class="w-10 h-10 bg-white rounded-full flex items-center justify-center hover:bg-pink-600 hover:text-white transition">
+                            <i class="fab fa-instagram"></i>
+                        </button>
+                    </div>
+                    <button class="like-btn" data-likes="274">
+                        <i class="fas fa-heart"></i>
+                    </button>
+                    <div class="gallery-overlay">
+                        <h3 class="text-white text-2xl font-bold mb-2">Lit Contemporain</h3>
+                        <p class="text-gray-300 mb-3">Douala, Bali</p>
+                        <div class="flex items-center space-x-4 text-white">
+                            <span><i class="fas fa-heart mr-2"></i>274 likes</span>
+                            <span><i class="fas fa-comment mr-2"></i>37 commentaires</span>
+                        </div>
+                    </div>
+                </div>

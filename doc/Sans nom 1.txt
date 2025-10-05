@@ -1,0 +1,194 @@
+﻿CAHIER DES CHARGES
+CAHIER DES CHARGES
+(CDC)
+Projet : Conception et réalisation d’une plateforme web de prestation de service en ligne.
+Secteur D’activité : Menuiserie Bois
+Cas de : Moungo Bois Meuble
+DIGITAL WEB CENTER
+1CAHIER DES CHARGES
+Sommaire
+I.
+PRESENTATION DU PROJET ____________________________________________ 3
+1. Contexte _____________________________________________________________ 3
+2. Objectifs _____________________________________________________________ 3
+II.
+FONCTIONNALITE DE LA PLATEFORME _______________________________ 3
+1. Formulaire de contact/devis : _____________________________________________ 3
+2. Intergration avec les réseaux sociaux : ______________________________________ 3
+III.
+AVANTAGE ATTENDUS ______________________________________________ 3
+1. Meilleures visibilités : __________________________________________________ 3
+2. Gestion facilité des demandes : ___________________________________________ 4
+IV.
+CIBLE ET PORTEE DU PROJET ________________________________________ 4
+1. Cible : _______________________________________________________________ 4
+2. Portée du projet : ______________________________________________________ 4
+V.
+EXPERTISE REQUISE _________________________________________________ 4
+1. Domaines d’expertise ___________________________________________________ 4
+2. Savoir-faire nécessaire à la réalisation de la plateforme: ________________________ 4
+VI.
+PLANNING DE REALISATION DE LA PLATEFORME _____________________ 4
+1. Durée de réalisation : ___________________________________________________ 4
+VII.ÉTAT D’AVANCEMENT DU PROJET ___________________________________ 5
+VIII.CONDITIONS D’EXÉCUTION DE LA PRESTATION _____________________ 5
+1. Lieu d’exécution et Charge relative au projet ________________________________ 5
+2. Confidentialité ________________________________________________________ 5
+DIGITAL WEB CENTER
+2CAHIER DES CHARGES
+I.
+PRESENTATION DU PROJET
+1. Contexte
+La SA Moungo bois Meuble est une personne morale de droit privé basée Principalement au
+Cameroun dans sa capitale économique (Douala). Exerçant dans le secteur Menuiserie
+Générale, secteur dédié à la conception, fabrication et pose de menuiseries à l’instar de : meuble
+cuisine, tapisserie, porte, fenêtre etc. Fondé en 2023, elle compte en moyenne plus d’une
+vingtaine d’ouvriers ; ce chiffre ne cessant de s’agrandir au fils des années, preuve que
+l’entreprise prospère.
+2. Objectifs
+La mise sur pied de ce projet permettra à l’entreprise Moungo Bois Meuble de :
+
+
+
+Booster ses ventes : Mise en place des stratégies markéting pour augmenter les ventes
+Elargir son champ d’activités et celui de la clientèle : Diversifier les services proposés
+afin d’atteindre de nouveaux clients.
+Renforcer sa visibilité : Renforcer la présence de l’entreprise sur le marché.
+II.
+FONCTIONNALITE DE LA PLATEFORME
+1. Formulaire de contact/devis :
+
+
+Demande d’informations : Les utilisateurs (clients) pourront demander des informations
+sur les services proposés sur la plateforme. De même, ils pourront contacter directement
+le service client en cas de problème lié pendant, en cours ou après une transaction
+effectuée sur la plateforme.
+Demande de devis : Les utilisateurs (clients) pourront demander directement sur la
+plateforme des devis pour la prise en charge et la réalisation des projets spécifiques.
+2. Intergration avec les réseaux sociaux :
+
+
+Visibilité accrue : Partage de contenu sur les réseaux sociaux pour atteindre un public
+plus large.
+Interaction avec les clients : Les utilisateurs pourront répondres aux commentaires et
+aux messages sur les réseaux sociaux a l’instar de (WhatsApp, Instagram, Facebook
+etc.).
+III.
+AVANTAGE ATTENDUS
+1. Meilleures visibilités :
+
+
+Présence en ligne : La plateforme permettra à l’entreprise d’être présente en ligne et de
+toucher un plus grand public.
+Référencement : La plateforme sera optimisée pour les moteurs de recherche afin
+d’améliorer sa visibilité lors des recherches sur le net.
+DIGITAL WEB CENTER
+3CAHIER DES CHARGES
+2. Gestion facilité des demandes :
+
+
+Formulaire de contact/Devis : Les utilisateurs (clients) pourront facilement demander
+des informations ou des devis en ligne.
+Gestion demandes : les demandes seront centralisées et faciles à gérer pour l’entreprise.
+IV.
+CIBLE ET PORTEE DU PROJET
+1. Cible :
+
+Clients potentiels : Les clients ou utilisateurs ciblés ici sont : Les particuliers et les
+professionnels appartenant ou non à différant secteurs d’activité qui partage en commun
+des besoins de service de menuiserie au Cameroun en particulier et éventuellement a
+l’internationale.
+2. Portée du projet :
+
+
+Locale : Dans un premier temps, la plateforme sera déployée et mise strictement à
+disposition du marché Camerounais.
+International : Par la suit, la plateforme pourra éventuellement être étendue a d’autre
+pays.
+V.
+EXPERTISE REQUISE
+1. Domaines d’expertise
+Data analyse : spécialiste en base de données
+Dev fulls Tak : spécialiste en back-end et front-end
+Digital manager : Responsable en marketing digitale
+Infographe : spécialiste en montage vidéo, création de logo etc.
+2. Savoir-faire nécessaire à la réalisation de la plateforme:
+La réalisation d’une telle plateforme nécessite un niveau d'habilitation sur les domaines de la
+sécurité et la protection des données personnelles des utilisateurs. En effet, les concepteurs de
+la plateforme doivent disposer des compétences en programmation, base de données, sécurité
+des données et test de pénétrations (cybersécurité).
+VI.
+PLANNING DE REALISATION DE LA PLATEFORME
+1. Durée de réalisation :
+Conception et réalisation de la base de données et maquette 01mois
+Date de début
+Date de fin
+01/10/2025
+31/10/2025
+Réalisation de la partie front-end 01mois
+Date de début
+Date de fin
+01/11/205
+01/12/2026
+Réalisation de la partie back-end 02mois
+DIGITAL WEB CENTER
+4CAHIER DES CHARGES
+Date de début
+02/12/2025
+Date de fin
+03/01/2026
+Test de fonctionnalité et Déploiement 01mois
+Date de début
+04/01/2026
+Date de fin
+05/02/2026
+Estimation de la durée totale allouée au projet
+Mois
+Jours
+Cinq(05)
+155
+PLANNINGS EXÉCUTION DES TACHES
+VII.
+ÉTAT D’AVANCEMENT DU PROJET
+Tout échange dans ce domaine se fera exclusivement entre le responsable du projet du groupe
+Digital Web center et le responsable de l’entité Moungo Bois Meuble. Un point d’avancement
+sera réalisé tous les 14 jours sur la base des éléments suivants :
+Conception et réalisation de la base de données et maquette 1mois
+Date de début
+Date de fin
+01/10/2025
+31/10/2025
+Réalisation de la partie front-end 01mois
+Date de début
+Date de fin
+01/11/205
+01/12/2025
+Réalisation de la partie back-end 02mois
+Date de début
+Date de fin
+02/12/2025
+03/01/2026
+Test de fonctionnalité et Déploiement 01mois
+Date de début
+Date de fin
+04/01/2026
+05/02/2026
+VIII.
+CONDITIONS D’EXÉCUTION DE LA PRESTATION
+1. Lieu d’exécution et Charge relative au projet
+La mise sur pied de la plateforme sera réalisée dans des zones géographiquement différentes,
+selon le lieu où se trouve le domicile de chaque membre. La société Moungo Bois Meuble étant
+responsable des conditions d’emploi de ses salariés, devra réaliser l’ensemble des formalités
+liées au charge relative au projet (frais de connectivité, de déplacement, de maintenance etc.).
+2. Confidentialité
+Le Groupe Digital Web center s’engage à garder confidentielles et à ne pas divulguer ou
+communiquer à quiconque les informations reçues de Moungo Bois Meuble pour la réalisation
+de la plateforme web de prestation de service en menuiserie y compris sur la ressource
+pédagogique utilisée si cette dernière est la propriété de l’entité Moungo Bois Meuble. Cette
+confidentialité sera maintenue pendant toute la durée de la prestation et cinq (5) années après
+sa fin. En outre, le groupe Digital web center s’engage à garder strictement confidentielle toute
+autre information non connue encore publiquement dont il aura eu connaissance à l’occasion
+de la réalisation de la plateforme. Les dispositions du présent paragraphe demeureront en
+vigueur tant que lesdites informations seront confidentielles pour Moungo Bois Meuble.
+DIGITAL WEB CENTER
+5
